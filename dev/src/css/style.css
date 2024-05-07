@@ -1,0 +1,34 @@
+@font-face {
+  font-family: 'Virgil';
+  src: url('../fonts/Virgil.woff2') format('woff2');
+}
+
+html {
+  height: 100%;
+  width: 100%;
+  font-family: Verdana, Geneva, sans-serif;
+}
+
+main {
+  height: 100vh;
+}
+
+h1 {
+  padding: 0.5rem;
+  font-size: 2rem;
+  font-family: 'Virgil', sans-serif;
+}
+
+sl-split-panel {
+  height: 100%;
+}
+
+#left-main-panel {
+  height: 100%;
+  margin: 1rem;
+}
+
+#right-main-panel {
+  height: 100%;
+  margin: 1rem;
+}

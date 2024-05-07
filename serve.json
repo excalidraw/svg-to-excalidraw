@@ -1,0 +1,9 @@
+{
+  "rewrites": [{
+    "source": "/",
+    "destination": "/dev/index.html"
+  }, {
+    "source": "/src/:asset/:path*",
+    "destination": "/dev/src/:asset/:path*"
+  }]
+}
