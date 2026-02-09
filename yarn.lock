@@ -3414,9 +3414,9 @@ webidl-conversions@^8.0.1:
   resolved "https://npm.apple.com/webidl-conversions/-/webidl-conversions-8.0.1.tgz"
   integrity sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==
 
-webpack-cli@4.8.0, webpack-cli@4.x.x:
+webpack-cli@^4.8.0, webpack-cli@4.x.x:
   version "4.8.0"
-  resolved "https://artifacts.apple.com/artifactory/api/npm/npm-apple/webpack-cli/-/webpack-cli-4.8.0.tgz"
+  resolved "https://npm.apple.com/webpack-cli/-/webpack-cli-4.8.0.tgz"
   integrity sha512-+iBSWsX16uVna5aAYN6/wjhJy1q/GKk4KjKvfg90/6hykCTSgozbfz5iRgDTSJt/LgSbYxdBX3KBHeobIs+ZEw==
   dependencies:
     "@discoveryjs/json-ext" "^0.5.0"
