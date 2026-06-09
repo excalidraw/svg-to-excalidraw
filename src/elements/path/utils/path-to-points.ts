@@ -4,8 +4,11 @@ import { curveToPoints } from "./bezier";
 import { findArc, getEllipsePoints, getEllipsesCenter } from "./ellipse";
 
 const PATH_COMMANDS_REGEX =
-  /(?:([HhVv] *-?\d*(?:\.\d+)?)|([MmLlTt](?: *-?\d*(?:\.\d+)?(?:,| *)?){2})|([Cc](?: *-?\d*(?:\.\d+)?(?:,| *)?){6})|([QqSs](?: *-?\d*(?:\.\d+)?(?:,| *)?){4})|([Aa](?: *-?\d*(?:\.\d+)?(?:,| *)?){7})|(z|Z))/g;
+  /(?:([HhVv] *-?\d*(?:\.\d+)?)|([MmLlTt](?: *-?\d*(?:\.\d+)?(?:,| *)?){2})|([Cc](?: *-?\d*(?:\.\d+)?(?:,| *)?){6})|([QqSs](?: *-?\d*(?:\.\d+)?(?:,| *)?){4})|(z|Z)|(.+?)(?=\s*[MmLlHhVvCcSsQqTtAaZz]|$))/g;
 const COMMAND_REGEX = /(?:[MmLlHhVvCcSsQqTtAaZz]|(-?\d+(?:\.\d+)?))/g;
+// Dedicated arc parameter regex: 7 parameters where flags (params 3,4) are
+// single digits 0/1 that can run together without spaces (e.g. "100" = 1,0,0)
+const ARC_PARAMS_REGEX = /(-?\d*\.?\d+)\s*,?\s*(-?\d*\.?\d+)\s*,?\s*(-?\d*\.?\d+)\s*,?\s*([01])\s*,?\s*([01])\s*,?\s*(-?\d*\.?\d+)\s*,?\s*(-?\d*\.?\d+)/;
 
 const handleMoveToAndLineTo = (
   currentPosition: number[],
@@ -211,10 +214,24 @@ const pathToPoints = (path: string): number[][][] => {
 
     if (commandMatch?.length) {
       const commandType = commandMatch[0];
-      const parameters = commandMatch
-        .slice(1, commandMatch.length)
-        .map((parameter) => safeNumber(Number(parameter)));
       const isRelative = commandType.toLowerCase() === commandType;
+
+      // Arc commands need special parsing because their flag parameters
+      // (large-arc, sweep) are single digits 0/1 that can run together
+      // without spaces (e.g., "100" means flag=1, flag=0, x=0).
+      let parameters: number[];
+      if (commandType === "A" || commandType === "a") {
+        const arcMatch = command.match(ARC_PARAMS_REGEX);
+        if (!arcMatch) {
+          // Skip malformed arc command
+          continue;
+        }
+        parameters = arcMatch.slice(1, 8).map((p) => safeNumber(Number(p)));
+      } else {
+        parameters = commandMatch
+          .slice(1, commandMatch.length)
+          .map((parameter) => safeNumber(Number(parameter)));
+      }
 
       commandsHistory.push({
         type: commandType,
